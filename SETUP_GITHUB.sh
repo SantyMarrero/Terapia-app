@@ -1,0 +1,17 @@
+#!/bin/bash
+
+echo "=== Configurar GitHub para terapia-app ==="
+echo ""
+echo "1. Ve a https://github.com/new"
+echo "2. Crea un repositorio llamado: terapia-app"
+echo "3. NO inicialices con README, .gitignore ni license"
+echo "4. Copia la URL que te da (algo como: https://github.com/TU_USUARIO/terapia-app.git)"
+echo ""
+echo "5. Luego ejecuta estos comandos:"
+echo ""
+echo "git remote add origin https://github.com/TU_USUARIO/terapia-app.git"
+echo "git branch -M main"
+echo "git push -u origin main"
+echo ""
+echo "Y LISTO. Desde tu portátil haces:"
+echo "git clone https://github.com/TU_USUARIO/terapia-app.git"

@@ -1,0 +1,42 @@
+{
+  "name": "TerapiaApp - Gestión Terapéutica",
+  "short_name": "TerapiaApp",
+  "description": "App integral para gestión de sesiones terapéuticas: Benenzon, musicoterapia, terapias individuales y relajación guiada",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%23667eea' width='192' height='192'/><text x='96' y='120' font-size='100' fill='white' text-anchor='middle' font-family='system-ui'>🎵</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect fill='%23667eea' width='512' height='512'/><text x='256' y='340' font-size='280' fill='white' text-anchor='middle' font-family='system-ui'>🎵</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Nueva Sesión",
+      "short_name": "Sesión",
+      "description": "Crear una nueva sesión terapéutica",
+      "url": "/?panel=sesiones",
+      "icons": []
+    },
+    {
+      "name": "Ver Pacientes",
+      "short_name": "Pacientes",
+      "description": "Gestionar pacientes",
+      "url": "/?panel=pacientes",
+      "icons": []
+    }
+  ]
+}

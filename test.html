@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+</head>
+<body>
+    <h1>Test de API Terapia App</h1>
+    <div id="resultado"></div>
+
+    <script>
+        async function testAPI() {
+            const resultado = document.getElementById('resultado');
+            try {
+                resultado.innerHTML = '<p>Cargando...</p>';
+
+                const pacientes = await fetch('http://localhost:3000/api/pacientes').then(r => r.json());
+                resultado.innerHTML = `<p>✅ API Funciona!</p>
+                <p>Pacientes cargados: ${pacientes.length}</p>
+                <p>Primer paciente: ${pacientes[0]?.nombre}</p>`;
+            } catch(e) {
+                resultado.innerHTML = `<p>❌ Error: ${e.message}</p>`;
+            }
+        }
+
+        testAPI();
+    </script>
+</body>
+</html>

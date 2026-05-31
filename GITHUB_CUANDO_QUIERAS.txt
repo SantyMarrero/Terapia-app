@@ -1,0 +1,39 @@
+════════════════════════════════════════════════════════════════
+  TERAPIA-APP - LISTO PARA GITHUB
+════════════════════════════════════════════════════════════════
+
+Cuando quieras subir a GitHub, SOLO tienes que:
+
+EN MAC MINI - TERMINAL:
+═══════════════════════════════════════════════════════════════
+bash /Users/santiagomarreromontesdeoca/terapia-app/UPLOAD_TO_GITHUB.sh
+
+ESO ES TODO. El script:
+✅ Instala GitHub CLI
+✅ Te autentica
+✅ Crea el repositorio
+✅ Sube TODO a GitHub
+
+LUEGO EN PORTÁTIL - TERMINAL:
+═══════════════════════════════════════════════════════════════
+git clone https://github.com/TU_USERNAME/terapia-app.git
+cd terapia-app
+bash SETUP_LAPTOP.sh
+source venv/bin/activate
+python3 app.py
+
+Y LISTO. La app corre en: http://localhost:3000
+
+ESTADO ACTUAL:
+═══════════════════════════════════════════════════════════════
+✅ App funcionando 100%
+✅ Gradiente perfecto sin cortes
+✅ Todos los paneles configurados
+✅ Notion integrado
+✅ Base de datos lista
+✅ Scripts de setup listos
+✅ Git configurado
+
+SOLO FALTA: Subir a GitHub cuando quieras.
+
+════════════════════════════════════════════════════════════════

@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#667eea">
+    <title>Adisfuer - Terapias y Actividades</title>
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html, body {
+            height: 100vh;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: transparent !important;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #00ff88;
+            position: relative;
+        }
+
+
+        .container {
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: transparent !important;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+            height: auto;
+            overflow: hidden;
+            background: transparent;
+            z-index: 10001;
+        }
+
+        header::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(90deg,
+                #00ff88 0%,
+                #00ffff 25%,
+                #ff00ff 50%,
+                #ffff00 75%,
+                #00ff88 100%);
+            background-size: 300% 100%;
+            z-index: -1;
+            animation: metalicFlow 4s ease infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 136, 0.8));
+        }
+
+        @keyframes metalicFlow {
+            0% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+            100% { background-position: 0% center; }
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+            z-index: 1;
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        .header-logo {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            object-fit: contain;
+            opacity: 1;
+            z-index: 1;
+            background: white;
+            border-radius: 50%;
+            padding: 30px;
+            box-sizing: border-box;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        .header-bg-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        .header-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            width: 90%;
+            text-align: center;
+            perspective: 1000px;
+        }
+
+        h1 {
+            font-size: 100px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 2px;
+            color: #00ff88;
+            text-shadow:
+                /* Borde negro robusto para legibilidad */
+                -2px -2px 0 #000,
+                2px -2px 0 #000,
+                -2px 2px 0 #000,
+                2px 2px 0 #000,
+                -1px 0 0 #000,
+                1px 0 0 #000,
+                0 -1px 0 #000,
+                0 1px 0 #000,
+                /* Glow neón suave pero visible */
+                0 0 15px #00ff88,
+                0 0 30px #00ff88,
+                0 0 45px rgba(0, 255, 136, 0.8);
+            animation: floatAndGlow 4s ease-in-out infinite;
+            filter: brightness(1.3) drop-shadow(0 8px 20px rgba(0, 255, 136, 0.5));
+            position: relative;
+            z-index: 10;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes floatAndGlow {
+            0% {
+                transform: translateY(0px) scale(1) perspective(1000px) rotateX(0deg);
+                text-shadow:
+                    -2px -2px 0 #000,
+                    2px -2px 0 #000,
+                    -2px 2px 0 #000,
+                    2px 2px 0 #000,
+                    -1px 0 0 #000,
+                    1px 0 0 #000,
+                    0 -1px 0 #000,
+                    0 1px 0 #000,
+                    0 0 15px #00ff88,
+                    0 0 30px #00ff88,
+                    0 0 45px rgba(0, 255, 136, 0.8);
+            }
+            25% {
+                transform: translateY(-20px) scale(1.05) perspective(1000px) rotateX(5deg) rotateY(10deg);
+                text-shadow:
+                    -2px -2px 0 #000,
+                    2px -2px 0 #000,
+                    -2px 2px 0 #000,
+                    2px 2px 0 #000,
+                    -1px 0 0 #000,
+                    1px 0 0 #000,
+                    0 -1px 0 #000,
+                    0 1px 0 #000,
+                    0 0 20px #00ff88,
+                    0 0 40px #00ff88,
+                    0 0 60px rgba(0, 255, 136, 0.9),
+                    0 0 80px rgba(0, 255, 136, 0.7);
+            }
+            50% {
+                transform: translateY(0px) scale(1.1) perspective(1000px) rotateX(-5deg) rotateY(-10deg);
+                text-shadow:
+                    -2px -2px 0 #000,
+                    2px -2px 0 #000,
+                    -2px 2px 0 #000,
+                    2px 2px 0 #000,
+                    -1px 0 0 #000,
+                    1px 0 0 #000,
+                    0 -1px 0 #000,
+                    0 1px 0 #000,
+                    0 0 25px #00ff88,
+                    0 0 50px #00ff88,
+                    0 0 75px rgba(0, 255, 136, 1);
+            }
+            75% {
+                transform: translateY(-15px) scale(1.05) perspective(1000px) rotateX(5deg) rotateY(-8deg);
+                text-shadow:
+                    -2px -2px 0 #000,
+                    2px -2px 0 #000,
+                    -2px 2px 0 #000,
+                    2px 2px 0 #000,
+                    -1px 0 0 #000,
+                    1px 0 0 #000,
+                    0 -1px 0 #000,
+                    0 1px 0 #000,
+                    0 0 20px #00ff88,
+                    0 0 40px #00ff88,
+                    0 0 60px rgba(0, 255, 136, 0.9);
+            }
+            100% {
+                transform: translateY(0px) scale(1) perspective(1000px) rotateX(0deg);
+                text-shadow:
+                    -2px -2px 0 #000,
+                    2px -2px 0 #000,
+                    -2px 2px 0 #000,
+                    2px 2px 0 #000,
+                    -1px 0 0 #000,
+                    1px 0 0 #000,
+                    0 -1px 0 #000,
+                    0 1px 0 #000,
+                    0 0 15px #00ff88,
+                    0 0 30px #00ff88,
+                    0 0 45px rgba(0, 255, 136, 0.8);
+            }
+        }
+
+        @keyframes spin3D {
+            0% {
+                transform: rotateZ(0deg);
+            }
+            100% {
+                transform: rotateZ(360deg);
+            }
+        }
+
+        .h1-svg {
+            width: 100%;
+            max-width: 1000px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0, 255, 136, 0.5)) drop-shadow(0 0 20px rgba(0, 255, 136, 0.8));
+            animation: svgGlow 2s ease-in-out infinite, svgRotate 4s ease-in-out infinite;
+        }
+
+        @keyframes svgGlow {
+            0%, 100% {
+                filter: drop-shadow(0 10px 30px rgba(0, 255, 136, 0.5)) drop-shadow(0 0 20px rgba(0, 255, 136, 0.8)) brightness(1.2);
+            }
+            50% {
+                filter: drop-shadow(0 15px 40px rgba(0, 255, 136, 0.8)) drop-shadow(0 0 40px rgba(0, 255, 136, 1)) brightness(1.4);
+            }
+        }
+
+        @keyframes svgRotate {
+            0%, 100% {
+                transform: perspective(1500px) rotateX(0deg) rotateY(0deg) translateZ(0px);
+            }
+            25% {
+                transform: perspective(1500px) rotateX(3deg) rotateY(8deg) translateZ(10px);
+            }
+            50% {
+                transform: perspective(1500px) rotateX(-3deg) rotateY(-8deg) translateZ(15px);
+            }
+            75% {
+                transform: perspective(1500px) rotateX(2deg) rotateY(4deg) translateZ(10px);
+            }
+        }
+
+        nav {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .nav-card {
+            position: relative;
+            aspect-ratio: 2.5 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 14px;
+        }
+
+        .nav-card:nth-child(1) {
+            background: linear-gradient(135deg, #ff0040 0%, #ff0080 50%, #ff00ff 100%);
+            border-color: #ff0040;
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(2) {
+            background: linear-gradient(135deg, #ffaa00 0%, #ffff00 100%);
+            border-color: #ffff00;
+            box-shadow: 0 0 30px rgba(255, 255, 0, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(3) {
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 100%);
+            border-color: #00ff88;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(4) {
+            background: linear-gradient(135deg, #00ffff 0%, #0088ff 100%);
+            border-color: #00ffff;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(5) {
+            background: linear-gradient(135deg, #0088ff 0%, #5500ff 100%);
+            border-color: #0088ff;
+            box-shadow: 0 0 30px rgba(0, 136, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(6) {
+            background: linear-gradient(135deg, #5500ff 0%, #ff00ff 100%);
+            border-color: #5500ff;
+            box-shadow: 0 0 30px rgba(85, 0, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(7) {
+            background: linear-gradient(135deg, #ff00ff 0%, #ff0040 100%);
+            border-color: #ff00ff;
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+        .nav-card:nth-child(8) {
+            background: linear-gradient(135deg, #ff0040 0%, #ffaa00 100%);
+            border-color: #ff0040;
+            box-shadow: 0 0 30px rgba(255, 0, 64, 0.8), inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-card:hover {
+            transform: translateY(-12px) scale(1.1);
+            filter: brightness(1.3) drop-shadow(0 0 40px currentColor);
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px currentColor, inset 0 0 20px rgba(255, 255, 255, 0.2); }
+            50% { box-shadow: 0 0 60px currentColor, inset 0 0 30px rgba(255, 255, 255, 0.4); }
+        }
+
+        .nav-card.active {
+            transform: scale(1.12);
+            filter: brightness(1.4) drop-shadow(0 0 50px currentColor);
+            animation: flash 0.8s ease-in-out;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .nav-card-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .nav-card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .nav-card-content {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            height: 30%;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 12px;
+            text-align: center;
+            padding: 8px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .nav-card.active .nav-card-content {
+            background: rgba(255,255,255,0.95);
+            color: #000;
+            font-weight: 900;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        .nav-card-upload {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: none;
+        }
+
+        .nav-card:hover .nav-card-upload {
+            display: flex;
+        }
+
+        .nav-card-upload input[type="file"] {
+            display: none;
+        }
+
+        .nav-card-upload button {
+            padding: 6px 12px;
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .section-header {
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 240px;
+            display: flex;
+            align-items: flex-end;
+            background: linear-gradient(90deg,
+                #00ff88 0%,
+                #00ffff 20%,
+                #0088ff 40%,
+                #5500ff 60%,
+                #ff00ff 80%,
+                #ff0040 100%);
+            background-size: 300% 100%;
+            box-shadow:
+                0 0 40px rgba(0, 255, 136, 0.6),
+                0 0 80px rgba(255, 0, 255, 0.4),
+                inset 0 0 40px rgba(255, 255, 255, 0.1);
+            animation: rainbowFlow 6s ease infinite;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes rainbowFlow {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 100% center; }
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(circle, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .section-header-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+            cursor: move;
+        }
+
+        .section-header-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 2;
+        }
+
+        .section-header-content {
+            position: relative;
+            z-index: 3;
+            padding: 30px;
+            color: white;
+        }
+
+        .section-header h2 {
+            font-size: 44px;
+            font-weight: 900;
+            margin: 0;
+            letter-spacing: 2px;
+            color: #ffffff;
+            text-shadow:
+                0 0 10px rgba(255, 255, 255, 1),
+                0 0 20px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(0, 255, 255, 0.6),
+                0 0 40px rgba(255, 0, 255, 0.4);
+            filter: brightness(1.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header-upload {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 4;
+        }
+
+        .section-header-upload button {
+            padding: 8px 12px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border: none;
+        }
+
+        .section-header-upload input[type="file"] {
+            display: none;
+        }
+
+        .section-header-controls {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+        }
+
+        .section-header-controls button {
+            padding: 6px 8px !important;
+            font-size: 14px !important;
+            background: rgba(255, 255, 255, 0.95) !important;
+            color: #667eea !important;
+            border: none !important;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .section-header-controls button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .panel {
+            animation: fadeIn 0.3s ease;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1;
+            display: none !important;
+            background: transparent !important;
+        }
+
+        .panel.active-panel {
+            z-index: 9999 !important;
+            display: block !important;
+        }
+
+        #inicio {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+            z-index: 9999 !important;
+        }
+
+        #inicio.active-panel {
+            display: flex !important;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #00ff88;
+            font-weight: 900;
+            text-shadow:
+                -1px -1px 0 #000,
+                1px -1px 0 #000,
+                -1px 1px 0 #000,
+                1px 1px 0 #000,
+                0 0 10px #00ff88,
+                0 0 20px #00ffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.08) 0%, rgba(0, 255, 255, 0.08) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow:
+                0 0 20px rgba(0, 255, 136, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+        }
+
+        .form-section h3 {
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #00ff88;
+            font-weight: 700;
+            text-shadow:
+                -0.5px -0.5px 0 #000,
+                0.5px -0.5px 0 #000,
+                -0.5px 0.5px 0 #000,
+                0.5px 0.5px 0 #000,
+                0 0 5px rgba(0, 255, 136, 0.5);
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+        }
+
+        input, textarea, select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #00ff88 0%, #00ffff 50%, #0088ff 100%);
+            color: #000;
+            border: 2px solid #00ff88;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-shadow:
+                -0.5px -0.5px 0 rgba(0, 0, 0, 0.3);
+            box-shadow:
+                0 0 15px rgba(0, 255, 136, 0.4),
+                inset 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow:
+                0 0 30px rgba(0, 255, 136, 0.8),
+                0 0 50px rgba(0, 255, 255, 0.5),
+                inset 0 0 15px rgba(255, 255, 255, 0.3);
+            border-color: #00ffff;
+            filter: brightness(1.2);
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 255, 255, 0.05) 100%);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-shadow:
+                0 0 15px rgba(0, 255, 136, 0.2),
+                inset 0 0 15px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-left: 3px solid #00ff88;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateX(5px);
+            box-shadow:
+                0 0 25px rgba(0, 255, 136, 0.4),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+            border-color: #00ffff;
+        }
+
+        .card strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #00ff88;
+            font-weight: 700;
+            font-size: 14px;
+            text-shadow:
+                -0.5px -0.5px 0 #000,
+                0.5px -0.5px 0 #000,
+                -0.5px 0.5px 0 #000,
+                0.5px 0.5px 0 #000,
+                0 0 5px rgba(0, 255, 136, 0.5);
+        }
+
+        .card p {
+            font-size: 12px;
+            color: #00ffff;
+            margin: 2px 0;
+            text-shadow:
+                -0.5px -0.5px 0 #000,
+                0.5px -0.5px 0 #000,
+                -0.5px 0.5px 0 #000,
+                0.5px 0.5px 0 #000;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Hacer que los paneles de contenido sean más compactos */
+        #lista-pacientes,
+        #lista-proyectos,
+        #lista-tareas,
+        #sesiones-musicoterapia-content {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+            gap: 15px !important;
+            padding: 20px !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+            margin-right: 4px;
+        }
+
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-en-espera { background: #fff3cd; color: #856404; }
+        .status-en-proceso { background: #cfe2ff; color: #084298; }
+        .status-completado { background: #d1e7dd; color: #0f5132; }
+        .status-planificada { background: #e2e3e5; color: #383d41; }
+        .status-seguimiento { background: #cff4fc; color: #055160; }
+        .status-realizada { background: #d1e7dd; color: #0f5132; }
+
+        .relacion {
+            background: #f0f2f8;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #667eea;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 40px 20px;
+        }
+
+        .upload-section {
+            border: 2px dashed #ddd;
+            padding: 15px;
+            border-radius: 8px;
+            background: #f9f9f9;
+            margin: 15px 0;
+        }
+
+        .upload-section label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #667eea;
+        }
+
+        .upload-section input[type="file"] {
+            border: 1px solid #ddd;
+            padding: 8px;
+            cursor: pointer;
+        }
+
+        .upload-section small {
+            display: block;
+            margin-top: 5px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .project-card {
+            position: relative;
+        }
+
+        .project-logo {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+            margin: -20px -20px 15px -20px;
+        }
+
+        /* ==================== DASHBOARD STYLES ==================== */
+        .dashboard-title {
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #333;
+            user-select: none;
+        }
+
+        .dashboard-title:hover {
+            color: #667eea;
+            transform: translateX(4px);
+            text-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        /* ==================== DETAIL VIEW STYLES ==================== */
+        .nav-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-top-bar h2 {
+            color: white;
+            font-size: 20px;
+            margin: 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-back-top {
+            padding: 10px 16px;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .btn-back-top:hover {
+            background: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-back-top:active {
+            transform: translateY(0);
+        }
+
+        .back-button {
+            padding: 8px 16px;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #667eea;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .detail-header {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            align-items: start;
+        }
+
+        .detail-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .detail-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .detail-info h3 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .detail-info p {
+            font-size: 14px;
+            color: #666;
+            margin: 4px 0;
+        }
+
+        .detail-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .session-card {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .session-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+            background: #f8f9fb;
+        }
+
+        .session-card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .session-card-meta {
+            font-size: 12px;
+            color: #666;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .status-activo { background: #d1e7dd; color: #0f5132; }
+        .status-inactivo { background: #f8d7da; color: #842029; }
+        .status-vacaciones { background: #fff3cd; color: #856404; }
+
+        /* GALERÍA DE PACIENTES */
+        #lista-pacientes {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        #lista-pacientes .card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        #lista-pacientes .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        #lista-pacientes .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        #lista-pacientes .card strong {
+            padding: 12px 10px 5px;
+            font-size: 14px;
+            text-align: center;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #lista-pacientes .card p {
+            padding: 5px 10px;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        #lista-pacientes .card .status-badge {
+            margin: 10px auto;
+            display: inline-block;
+        }
+
+        /* FILTROS */
+        .filter-btn {
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .filter-active {
+            background: #667eea !important;
+            color: white !important;
+        }
+
+        .filter-letter {
+            padding: 6px 10px !important;
+            background: #e0e0e0 !important;
+            color: #333 !important;
+            border: none !important;
+            border-radius: 4px !important;
+            cursor: pointer !important;
+            font-weight: bold !important;
+            min-width: 35px !important;
+            transition: all 0.2s ease;
+        }
+
+        .filter-letter:hover {
+            background: #667eea !important;
+            color: white !important;
+        }
+
+        .filter-letter-active {
+            background: #667eea !important;
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                justify-content: center;
+            }
+            .detail-header {
+                grid-template-columns: 1fr;
+            }
+            .session-card-meta {
+                grid-template-columns: 1fr;
+            }
+            #lista-pacientes {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-bg-container">
+            </div>
+            <img src="/logo_adisfuer.png" alt="Adisfuer" class="header-logo">
+            <div class="header-title">
+                <h1>Terapias y Actividades</h1>
+            </div>
+            <nav>
+                <div class="nav-card active" data-panel="inicio" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('inicio', renderDashboard);">
+                    <img class="nav-card-image" id="nav-img-inicio">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-inicio" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-inicio').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">Inicio</div>
+                </div>
+                <div class="nav-card" data-panel="pacientes" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('pacientes', renderPacientes);">
+                    <img class="nav-card-image" id="nav-img-pacientes">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-pacientes" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-pacientes').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">Pacientes</div>
+                </div>
+                <div class="nav-card" data-panel="proyectos" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('proyectos', renderProyectos);">
+                    <img class="nav-card-image" id="nav-img-proyectos">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-proyectos" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-proyectos').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">Proyectos</div>
+                </div>
+                <div class="nav-card" data-panel="tareas" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('tareas', renderTareas);">
+                    <img class="nav-card-image" id="nav-img-tareas">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-tareas" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-tareas').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">Tareas</div>
+                </div>
+                <div class="nav-card" data-panel="sesiones" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('sesiones', renderSesiones);">
+                    <img class="nav-card-image" id="nav-img-sesiones">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-sesiones" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-sesiones').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">📝 Crear Sesiones</div>
+                </div>
+                <div class="nav-card" data-panel="guiones" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('guiones');">
+                    <img class="nav-card-image" id="nav-img-guiones">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-guiones" accept="image/*">
+                        <button onclick="document.getElementById('nav-upload-guiones').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">Guiones</div>
+                </div>
+                <div class="nav-card" data-panel="sesiones-musicoterapia" onclick="if(event.target.closest('.nav-card-upload')) return; navigateTo('sesiones-musicoterapia', renderSesionesMusicoterapia)">
+                    <img class="nav-card-image" id="nav-img-sesiones-musicoterapia">
+                    <div class="nav-card-overlay"></div>
+                    <div class="nav-card-upload">
+                        <input type="file" id="nav-upload-sesiones-musicoterapia" accept="image/*">
+                        <button onclick="event.stopPropagation(); document.getElementById('nav-upload-sesiones-musicoterapia').click()">📸</button>
+                    </div>
+                    <div class="nav-card-content">📦 Almacén de Sesiones</div>
+                </div>
+            </nav>
+        </header>
+    </div>
+
+    <!-- PANELES - FUERA DEL CONTAINER -->
+    <!-- INICIO -->
+        <div class="panel active active-panel" id="inicio" style="background: linear-gradient(90deg, #00ff88 0%, #00ffff 25%, #ff00ff 50%, #ffff00 75%, #00ff88 100%); background-size: 300% 100%; animation: metalicFlow 4s ease infinite;">
+        </div>
+
+        <!-- PACIENTES -->
+        <div class="panel" id="pacientes">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">👥 Pacientes</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="pacientes-header">
+                <img id="pacientes-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>👥 Pacientes</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="pacientes-upload" accept="image/*">
+                    <button onclick="document.getElementById('pacientes-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+
+            <!-- FILTROS DE PACIENTES -->
+            <div class="form-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="margin: 0;">🔍 Filtrar Pacientes</h3>
+                    <button onclick="toggleFormularioPaciente()" style="padding: 10px 16px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap;">➕ Nuevo Paciente</button>
+                </div>
+
+                <!-- Filtro por Centro -->
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 10px;">Por Centro:</label>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="centros-container"></div>
+                </div>
+
+                <!-- Filtro por Abecedario -->
+                <div style="margin-bottom: 20px;">
+                    <label style="font-weight: bold; display: block; margin-bottom: 10px;">Por Letra:</label>
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                        <button class="filter-letter filter-letter-active" onclick="filtrarPacientesPorLetra('todas')" style="padding: 6px 10px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; min-width: 35px;">Todas</button>
+                    </div>
+                    <div style="display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px;" id="alphabet-buttons"></div>
+                </div>
+            </div>
+
+            <!-- GALERÍA DE PACIENTES -->
+            <div id="lista-pacientes"></div>
+
+            <!-- FORMULARIO NUEVO PACIENTE (OCULTO) -->
+            <div class="form-section" id="form-section-paciente" style="display: none;">
+                <h3>+ Nuevo Paciente</h3>
+                <form id="form-paciente">
+                    <div class="grid-2">
+                        <input type="text" placeholder="Nombre completo" required id="pac-nombre">
+                        <input type="number" placeholder="Edad" id="pac-edad">
+                        <input type="text" placeholder="Diagnóstico" id="pac-diagnostico">
+                        <input type="text" placeholder="Perfil clínico" id="pac-perfil">
+                        <select id="pac-centro">
+                            <option value="">Selecciona centro</option>
+                            <option value="Centro Pto">Centro Pto</option>
+                            <option value="Centro G.Tarajal">Centro G.Tarajal</option>
+                            <option value="ADISFUER">ADISFUER</option>
+                        </select>
+                        <select id="pac-estado">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Vacaciones">Vacaciones</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Notas" id="pac-notas"></textarea>
+                    <div class="upload-section">
+                        <label>📸 Foto del paciente (opcional)</label>
+                        <input type="file" id="pac-foto" accept="image/*">
+                        <small>Tamaño máximo: 2MB</small>
+                        <img id="pac-foto-preview" style="display:none; max-width:150px; max-height:150px; margin-top:10px; border-radius:8px;">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" style="flex: 1;">➕ Agregar Paciente</button>
+                        <button type="button" onclick="toggleFormularioPaciente()" style="flex: 1; background: #ccc; color: black;">❌ Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PATIENT DETAIL -->
+        <div class="panel" id="patient-detail" style="display:none;">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">👤 Detalle del Paciente</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="patient-detail-header">
+                <img id="patient-detail-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2 id="patient-detail-title">👤 Detalle del Paciente</h2>
+                </div>
+            </div>
+
+            <!-- Patient Profile Card -->
+            <div class="form-section" id="patient-profile-section"></div>
+
+            <!-- Sessions Section -->
+            <div class="form-section">
+                <h3>🎵 Sesiones Clínicas</h3>
+                <div id="patient-sessions-list"></div>
+            </div>
+
+            <!-- Reports Section -->
+            <div class="form-section">
+                <h3>📋 Informes</h3>
+                <div id="patient-reports-list"></div>
+            </div>
+
+            <!-- Projects/Activities Section -->
+            <div class="form-section">
+                <h3>📌 Proyectos</h3>
+                <div id="patient-projects-list"></div>
+            </div>
+
+            <!-- Ficha Musicoterapéutica Section -->
+            <div class="form-section">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h3 style="margin: 0;">🎵 Ficha Musicoterapéutica</h3>
+                    <button onclick="toggleEditFichaMusical()" style="padding: 6px 12px; background: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 12px;">✏️ Editar</button>
+                </div>
+                <div id="ficha-musicoterapeutica-view"></div>
+                <div id="ficha-musicoterapeutica-edit" style="display: none;"></div>
+
+                <!-- INFORMES DE SESIONES -->
+                <div style="margin-top: 20px; border-top: 2px solid #e0e0e0; padding-top: 20px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                        <h3 style="margin: 0;">📋 Informes de Sesiones</h3>
+                    </div>
+                    <div id="informes-sesiones-container" style="display: none;">
+                        <p style="color: #999; text-align: center; padding: 20px;">Cargando informes...</p>
+                    </div>
+                    <div id="informes-sesiones-empty" style="padding: 20px; text-align: center; color: #999;">
+                        <p>Sin informes de sesiones registradas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SESSION DETAIL -->
+        <div class="panel" id="session-detail" style="display:none;">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">🎵 Sesión Clínica</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2 id="session-detail-title">🎵 Sesión Clínica</h2>
+                </div>
+            </div>
+            <div class="form-section" id="session-detail-content"></div>
+        </div>
+
+        <!-- PROYECTOS -->
+        <div class="panel" id="proyectos">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">📌 Proyectos</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="proyectos-header">
+                <img id="proyectos-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>📌 Proyectos</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="proyectos-upload" accept="image/*">
+                    <button onclick="document.getElementById('proyectos-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>+ Nuevo Proyecto</h3>
+                <form id="form-proyecto">
+                    <input type="text" placeholder="Nombre del proyecto" required id="proy-nombre">
+                    <select id="proy-categoria">
+                        <option value="">Categoría</option>
+                        <option value="Adisfuer">Adisfuer</option>
+                        <option value="Música">Música</option>
+                        <option value="Actividades">Actividades</option>
+                        <option value="Formación">Formación</option>
+                        <option value="Reuniones">Reuniones</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <div class="grid-2">
+                        <input type="date" id="proy-fecha-inicio">
+                        <input type="date" id="proy-fecha-limite">
+                    </div>
+                    <input type="text" placeholder="Responsable" id="proy-responsable">
+                    <textarea placeholder="Descripción" id="proy-descripcion"></textarea>
+                    <div class="upload-section">
+                        <label>📸 Logo del proyecto (opcional)</label>
+                        <input type="file" id="proy-logo" accept="image/*">
+                        <small>Tamaño máximo: 2MB</small>
+                        <img id="proy-logo-preview" style="display:none; max-width:200px; max-height:100px; margin-top:10px; border-radius:8px;">
+                    </div>
+                    <button type="submit">➕ Crear Proyecto</button>
+                </form>
+            </div>
+            <div id="lista-proyectos"></div>
+        </div>
+
+        <!-- TAREAS -->
+        <div class="panel" id="tareas">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">✅ Tareas</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="tareas-header">
+                <img id="tareas-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>✅ Tareas</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="tareas-upload" accept="image/*">
+                    <button onclick="document.getElementById('tareas-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>+ Nueva Tarea</h3>
+                <form id="form-tarea">
+                    <input type="text" placeholder="Título" required id="tar-titulo">
+                    <div class="grid-2">
+                        <select id="tar-proyecto">
+                            <option value="">Proyecto (opcional)</option>
+                        </select>
+                        <select id="tar-categoria">
+                            <option value="">Categoría</option>
+                            <option value="Sesiones">Sesiones</option>
+                            <option value="Actividades">Actividades</option>
+                            <option value="Reuniones">Reuniones</option>
+                            <option value="Personal">Personal</option>
+                        </select>
+                    </div>
+                    <div class="grid-2">
+                        <input type="date" id="tar-fecha" required>
+                        <input type="time" id="tar-hora">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" placeholder="Responsable" id="tar-responsable">
+                        <select id="tar-prioridad">
+                            <option value="Normal">Prioridad: Normal</option>
+                            <option value="Alta">Prioridad: Alta</option>
+                            <option value="Urgente">Prioridad: Urgente</option>
+                        </select>
+                    </div>
+                    <textarea placeholder="Descripción" id="tar-descripcion"></textarea>
+                    <button type="submit">➕ Crear Tarea</button>
+                </form>
+            </div>
+            <div id="lista-tareas"></div>
+        </div>
+
+        <!-- SESIONES -->
+        <div class="panel" id="sesiones">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">🎵 Sesiones Clínicas</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="sesiones-header">
+                <img id="sesiones-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>🎵 Sesiones Clínicas</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="sesiones-upload" accept="image/*">
+                    <button onclick="document.getElementById('sesiones-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>+ Nueva Sesión</h3>
+                <form id="form-sesion">
+                    <div class="grid-2">
+                        <select id="ses-paciente" required>
+                            <option value="">Paciente</option>
+                        </select>
+                        <input type="date" id="ses-fecha" required>
+                    </div>
+                    <div class="grid-2">
+                        <select id="ses-tipo">
+                            <option value="">Tipo de sesión</option>
+                            <option value="benenzon">Benenzon</option>
+                            <option value="terapia_individual">Terapia Individual</option>
+                            <option value="musicoterapia">Musicoterapia</option>
+                            <option value="relajacion">Relajación</option>
+                        </select>
+                        <input type="number" placeholder="Duración (min)" id="ses-duracion">
+                    </div>
+                    <div class="grid-2">
+                        <input type="text" placeholder="Diagnóstico/Perfil" id="ses-diagnostico">
+                        <select id="ses-estado">
+                            <option value="Planificada">Planificada</option>
+                            <option value="Seguimiento">Seguimiento</option>
+                            <option value="Realizada">Realizada</option>
+                        </select>
+                    </div>
+                    <input type="text" placeholder="Tema" id="ses-tema">
+                    <textarea placeholder="Notas de la sesión" id="ses-notas"></textarea>
+                    <button type="submit">➕ Registrar Sesión</button>
+                </form>
+            </div>
+            <div id="lista-sesiones"></div>
+        </div>
+
+        <!-- GUIONES -->
+        <div class="panel" id="guiones">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">📖 Generador de Guiones</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="guiones-header">
+                <img id="guiones-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>📖 Generador de Guiones</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="guiones-upload" accept="image/*">
+                    <button onclick="document.getElementById('guiones-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+            <div class="form-section">
+                <h3>Generar Guión</h3>
+                <form id="form-guion">
+                    <div class="grid-2">
+                        <select id="guion-tipo" required>
+                            <option value="">Tipo</option>
+                            <option value="benenzon">Benenzon</option>
+                            <option value="terapia_individual">Terapia Individual</option>
+                            <option value="musicoterapia">Musicoterapia</option>
+                            <option value="relajacion">Relajación Guiada</option>
+                        </select>
+                        <input type="text" placeholder="Tema (opcional)" id="guion-tema">
+                    </div>
+                    <button type="submit">🔨 Generar</button>
+                </form>
+            </div>
+            <div id="guion-generado"></div>
+        </div>
+
+        <!-- ALMACÉN DE SESIONES MUSICOTERAPIA -->
+        <div class="panel" id="sesiones-musicoterapia">
+            <div class="nav-top-bar">
+                <button class="btn-back-top" onclick="goBack()">← Atrás</button>
+                <h2 style="flex:1; text-align:center; margin:0;">📦 Almacén de Sesiones</h2>
+                <div style="width:80px;"></div>
+            </div>
+            <div class="section-header" id="sesiones-musicoterapia-header">
+                <img id="sesiones-musicoterapia-image" class="section-header-image" style="display:none;">
+                <div class="section-header-overlay"></div>
+                <div class="section-header-content">
+                    <h2>📦 Almacén de Sesiones Musicoterapia</h2>
+                </div>
+                <div class="section-header-upload">
+                    <input type="file" id="sesiones-musicoterapia-upload" accept="image/*">
+                    <button onclick="document.getElementById('sesiones-musicoterapia-upload').click()">📸 Portada</button>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Filtrar por tipo:</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <button class="btn-primary" onclick="renderSesionesMusicoterapiaByTipo('Convencional')" style="background: #667eea; padding: 10px;">🎵 Convencional</button>
+                    <button class="btn-primary" onclick="renderSesionesMusicoterapiaByTipo('Benenzon')" style="background: #16a765; padding: 10px;">🌿 Benenzon</button>
+                    <button class="btn-primary" onclick="renderSesionesMusicoterapiaByTipo('Intervencion_Verbal')" style="background: #f56565; padding: 10px;">💬 Intervención Verbal</button>
+                </div>
+                <button class="btn-primary" onclick="renderSesionesMusicoterapia()" style="width: 100%; background: #999; margin-bottom: 20px;">Mostrar Todo</button>
+            </div>
+
+            <div id="sesiones-musicoterapia-content"></div>
+        </div>
+
+    <script src="app.js?v=6.4"></script>
+</body>
+</html>
